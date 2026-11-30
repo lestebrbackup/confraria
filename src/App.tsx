@@ -6,7 +6,6 @@ import { Navbar } from './components/Navbar'
 import { Home } from './pages/Home'
 import { Login } from './pages/Login'
 
-// Context de autenticação
 interface AuthContextType {
   profile: Profile | null
   loading: boolean
@@ -69,26 +68,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setProfile(null)
   }
 
-  if (loading) return null
-
   return (
     <AuthContext.Provider value={{ profile, loading, signOut }}>
+      {children}
+    </AuthContext.Provider>
+  )
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
       <BrowserRouter>
         <Navbar />
         <main className="pt-16">
           <Routes>
-            {profile ? (
-              <>
-                <Route path="/" element={<Home />} />
-                <Route path="/login" element={<Navigate to="/" replace />} />
-              </>
-            ) : (
-              <Route path="/login" element={<Login />} />
-            )}
+            <Route path="/login" element={<Login />} />
+            <Route path="/" element={<Home />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
       </BrowserRouter>
-    </AuthContext.Provider>
+    </AuthProvider>
   )
 }
