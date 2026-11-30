@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { Mail, Lock, ArrowRight } from 'lucide-react'
+import { Logo } from '../components/Logo'
 
 export function Login() {
   const [email, setEmail] = useState('')
@@ -39,11 +40,7 @@ export function Login() {
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-2xl bg-navy flex items-center justify-center shadow-lg shadow-navy/20">
-              <svg className="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
+            <Logo size="md" showText={false} />
             <span className="text-3xl font-bold text-navy tracking-tight">Confraria ACN</span>
           </div>
           <p className="text-lg text-gray-600 max-w-xs mx-auto">Acesse sua conta da confraria.</p>

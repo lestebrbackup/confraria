@@ -7,9 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: '#F5F1E8',
-        'navy': '#1A2B4C',
+        cream: '#F7F3E9',
+        'cream-dark': '#ECE1C8',
+        'navy': '#0B2545',
+        'navy-light': '#143C6B',
         gold: '#C9A227',
+        'gold-light': '#E8D68B',
       },
     },
   },
