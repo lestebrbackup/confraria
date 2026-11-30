@@ -15,7 +15,7 @@ export function Navbar() {
   ]
 
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full bg-white border-b border-gray-200">
+    <nav className="fixed top-0 left-0 z-50 w-full glass border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-4">
@@ -28,31 +28,31 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   to={item.href}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm transition-all ${
                     isActive
-                      ? 'bg-navy/10 text-navy'
-                      : 'text-gray-600 hover:bg-gray-100 hover:text-navy'
+                      ? 'bg-navy/5 text-navy border border-navy/10 shadow-sm'
+                      : 'text-gray-500 hover:bg-gray-50 hover:text-navy hover:shadow-sm'
                   }`}
                 >
-                  <item.icon className="w-4 h-4" />
+                  <item.icon className="w-5 h-5" />
                   <span className={isActive ? 'font-semibold' : 'font-normal'}>{item.label}</span>
                 </Link>
               )
             })}
           </div>
-          <button className="md:hidden p-2 text-navy" onClick={() => setOpen(!open)}>
+          <button className="md:hidden p-2.5 text-navy rounded-xl hover:bg-gray-50 transition-colors" onClick={() => setOpen(!open)}>
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
       {open && (
-        <div className="md:hidden bg-white border-b border-gray-200">
-          <div className="px-4 py-3 space-y-2">
+        <div className="md:hidden glass border-b border-gray-100 shadow-xl">
+          <div className="px-4 py-4 space-y-2">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
-                className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg block"
+                className="flex items-center gap-3 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-navy rounded-xl block transition-colors"
               >
                 <item.icon className="w-5 h-5" />
                 <span>{item.label}</span>

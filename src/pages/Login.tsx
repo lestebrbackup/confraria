@@ -15,7 +15,7 @@ export function Login() {
     setLoading(true)
     setError('')
 
-    const { error: authError } = await supabase.auth.signInWithPassword({
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
       email,
       password,
     })
@@ -26,40 +26,45 @@ export function Login() {
       return
     }
 
-    navigate('/')
+    if (data.session) {
+      navigate('/')
+    } else {
+      setError('Erro ao iniciar sessão.')
+      setLoading(false)
+    }
   }
 
   return (
     <div className="min-h-screen bg-cream flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
+        <div className="text-center mb-10">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-navy flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-navy flex items-center justify-center shadow-lg shadow-navy/20">
               <svg className="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <span className="text-2xl font-bold text-navy">Confraria ACN</span>
+            <span className="text-3xl font-bold text-navy tracking-tight">Confraria ACN</span>
           </div>
-          <p className="text-gray-600">Entrar na plataforma</p>
+          <p className="text-lg text-gray-600 max-w-xs mx-auto">Acesse sua conta da confraria.</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+        <div className="bg-white rounded-[2rem] shadow-2xl border border-cream p-10">
           {error && (
-            <div className="mb-6 p-3 rounded-lg bg-red-50 text-red-700 text-sm">
+            <div className="mb-7 p-4 rounded-xl bg-red-50 border border-red-100 text-red-800 text-sm font-medium">
               {error}
             </div>
           )}
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-7">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-navy/80 mb-2.5">
                 E-mail
               </label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <input
                   type="email"
-                  className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent"
+                  className="input-field pl-10"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="seu@email.com"
@@ -68,14 +73,14 @@ export function Login() {
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-navy/80 mb-2.5">
                 Senha
               </label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <input
                   type="password"
-                  className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent"
+                  className="input-field pl-10"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -85,7 +90,7 @@ export function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-navy text-white py-3 rounded-lg font-medium hover:bg-navy/90 disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
+              className="w-full btn-gold py-4 font-semibold flex items-center justify-center gap-2 shadow-lg shadow-gold/20 hover:shadow-gold/30"
             >
               {loading ? 'Entrando...' : 'Entrar'}
               {!loading && <ArrowRight className="w-4 h-4" />}

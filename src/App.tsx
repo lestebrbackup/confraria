@@ -80,7 +80,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Navbar />
-        <main className="pt-16">
+        <main className="pt-20">
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/" element={<Home />} />

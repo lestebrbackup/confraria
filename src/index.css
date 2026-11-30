@@ -4,9 +4,13 @@
 
 @layer base {
   :root {
-    --cream: #F5F1E8;
-    --navy: #1A2B4C;
+    --cream: #F7F3E9;
+    --cream-dark: #ECE1C8;
+    --navy: #0B2545;
+    --navy-light: #143C6B;
     --gold: #C9A227;
+    --gold-light: #E8D68B;
+    --radius: 0.75rem;
   }
 
   body {
@@ -17,19 +21,44 @@
 }
 
 @layer components {
-  .card {
-    @apply bg-white rounded-xl shadow-sm border border-gray-200 transition-all hover:shadow-md;
-  }
-
-  .btn-primary {
-    @apply bg-navy text-white px-6 py-3 rounded-lg font-medium transition-colors hover:bg-navy/90;
+  .glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 24px rgba(26, 43, 76, 0.06);
   }
 
   .btn-gold {
-    @apply bg-gold text-white px-6 py-3 rounded-lg font-medium transition-colors hover:bg-gold/90;
+    @apply bg-gold text-white px-6 py-3 rounded-xl font-semibold transition-all hover:bg-gold/90 hover:-translate-y-1 hover:shadow-lg hover:shadow-gold/20 active:translate-y-0;
+  }
+
+  .btn-primary {
+    @apply bg-navy text-white px-6 py-3 rounded-xl font-semibold transition-all hover:bg-navy/90 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/25 active:translate-y-0;
   }
 
   .input-field {
-    @apply w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent;
+    @apply w-full px-4 py-3.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 transition-all hover:shadow-xl hover:-translate-y-1;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full px-4 py-4 rounded-2xl border border-cream focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-transparent transition-all bg-cream/20 placeholder:text-gray-400/70 font-medium text-navy;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-white px-6 py-4 rounded-2xl font-bold transition-all hover:bg-gold/95 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-gold/25 active:translate-y-0;
+  }
+
+  .btn-primary {
+    @apply bg-navy text-white px-6 py-4 rounded-2xl font-bold transition-all hover:bg-navy/95 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-navy/25 active:translate-y-0;
+  }
+
+  .card {
+    @apply bg-white rounded-3xl shadow-sm border border-cream/50 transition-all hover:shadow-md;
   }
 }
