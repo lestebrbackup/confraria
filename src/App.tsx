@@ -2,9 +2,9 @@ import { useState, useEffect, createContext, useContext, ReactNode } from 'react
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { Profile } from './types/database'
-import { Navbar } from './components/Navbar'
 import { Home } from './pages/Home'
 import { Login } from './pages/Login'
+import { Cadastro } from './pages/Cadastro'
 
 interface AuthContextType {
   profile: Profile | null
@@ -79,9 +79,9 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Navbar />
-        <main className="pt-20">
+        <main className="min-h-screen">
           <Routes>
+            <Route path="/cadastro" element={<Cadastro />} />
             <Route path="/login" element={<Login />} />
             <Route path="/" element={<Home />} />
             <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import { Mail, Lock, ArrowRight } from 'lucide-react'
+import { Mail, Lock, ArrowRight, AlertCircle } from 'lucide-react'
 import { Logo } from '../components/Logo'
 
 export function Login() {
@@ -10,6 +10,9 @@ export function Login() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const navigate = useNavigate()
+  const [resetEmail, setResetEmail] = useState('')
+  const [resetLoading, setResetLoading] = useState(false)
+  const [resetSuccess, setResetSuccess] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -33,6 +36,26 @@ export function Login() {
       setError('Erro ao iniciar sessão.')
       setLoading(false)
     }
+  }
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setResetLoading(true)
+    setResetSuccess('')
+
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(resetEmail, {
+      redirectTo: `${window.location.origin}/login`,
+    })
+
+    if (resetError) {
+      setError(resetError.message)
+      setResetLoading(false)
+      return
+    }
+
+    setResetSuccess('Link de recuperação enviado para seu e-mail.')
+    setResetLoading(false)
+    setResetEmail('')
   }
 
   return (
@@ -93,6 +116,55 @@ export function Login() {
               {!loading && <ArrowRight className="w-4 h-4" />}
             </button>
           </form>
+
+          <div className="flex justify-between items-center pt-4">
+            <Link to="/cadastro" className="text-sm text-navy font-semibold hover:underline">
+              Criar conta
+            </Link>
+            <button
+              onClick={() => {
+                const el = document.getElementById('reset-form')
+                if (el) el.classList.toggle('hidden')
+              }}
+              className="text-sm text-gray-500 hover:text-navy underline"
+            >
+              Esqueceu a senha?
+            </button>
+          </div>
+
+          <form
+            id="reset-form"
+            className="hidden mt-6 space-y-4"
+            onSubmit={handleResetPassword}
+          >
+            <div>
+              <label className="block text-xs font-semibold text-navy/80 mb-2">
+                E-mail para recuperação
+              </label>
+              <input
+                type="email"
+                className="input-field"
+                value={resetEmail}
+                onChange={(e) => setResetEmail(e.target.value)}
+                placeholder="seu@email.com"
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={resetLoading}
+              className="w-full btn-primary py-3 font-semibold flex items-center justify-center gap-2"
+            >
+              {resetLoading ? 'Enviando...' : 'Enviar link de recuperação'}
+            </button>
+            {resetSuccess && (
+              <div className="p-3 rounded-xl bg-green-50 border border-green-100 text-green-800 text-sm font-medium">
+                <AlertCircle className="w-4 h-4 text-green-500 inline mr-2" />
+                {resetSuccess}
+              </div>
+            )}
+          </form>
+
         </div>
       </div>
     </div>
