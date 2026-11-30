@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import { Mail, Lock, ArrowRight, AlertCircle } from 'lucide-react'
+import { Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react'
 import { Logo } from '../components/Logo'
 
 export function Login() {
@@ -9,10 +9,8 @@ export function Login() {
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const navigate = useNavigate()
-  const [resetEmail, setResetEmail] = useState('')
-  const [resetLoading, setResetLoading] = useState(false)
-  const [resetSuccess, setResetSuccess] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -38,40 +36,21 @@ export function Login() {
     }
   }
 
-  const handleResetPassword = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setResetLoading(true)
-    setResetSuccess('')
-
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(resetEmail, {
-      redirectTo: `${window.location.origin}/login`,
-    })
-
-    if (resetError) {
-      setError(resetError.message)
-      setResetLoading(false)
-      return
-    }
-
-    setResetSuccess('Link de recuperação enviado para seu e-mail.')
-    setResetLoading(false)
-    setResetEmail('')
-  }
-
   return (
     <div className="min-h-screen bg-cream flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        <div className="text-center mb-10">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <Logo size="md" showText={false} />
-            <span className="text-3xl font-bold text-navy tracking-tight">Confraria ACN</span>
+        <div className="text-center mb-8">
+          <Logo size="lg" showText={false} />
+          <div className="mt-4 flex items-center justify-center gap-1">
+            <span className="text-3xl font-black text-navy tracking-tighter">Confraria</span>
+            <span className="text-3xl font-black text-navy/60 tracking-tighter">ACN</span>
           </div>
-          <p className="text-lg text-gray-600 max-w-xs mx-auto">Acesse sua conta da confraria.</p>
+          <p className="mt-3 text-lg text-gray-500 font-medium">Acesse sua conta da confraria.</p>
         </div>
 
-        <div className="bg-white rounded-[2rem] shadow-2xl border border-cream p-10">
+        <div className="neumo-card p-10">
           {error && (
-            <div className="mb-7 p-4 rounded-xl bg-red-50 border border-red-100 text-red-800 text-sm font-medium">
+            <div className="mb-7 p-4 rounded-2xl bg-cream-dark border border-red-100 text-red-800 text-sm font-medium shadow-inner">
               {error}
             </div>
           )}
@@ -80,11 +59,11 @@ export function Login() {
               <label className="block text-sm font-semibold text-navy/80 mb-2.5">
                 E-mail
               </label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <div className="neumo-input relative group">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-navy/30 group-focus-within:text-gold transition-colors" />
                 <input
                   type="email"
-                  className="input-field pl-10"
+                  className="neumo-input-field pl-12 pr-4 py-3.5 w-full rounded-2xl bg-cream border-none text-navy font-medium placeholder:text-navy/30 focus:outline-none focus:ring-0 focus-visible:ring-0 transition-all"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="seu@email.com"
@@ -92,80 +71,62 @@ export function Login() {
                 />
               </div>
             </div>
-            <div>
+
+            <div className="relative">
               <label className="block text-sm font-semibold text-navy/80 mb-2.5">
                 Senha
               </label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <div className="neumo-input relative group">
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-navy/30 group-focus-within:text-gold transition-colors" />
                 <input
-                  type="password"
-                  className="input-field pl-10"
+                  type={showPassword ? 'text' : 'password'}
+                  className="neumo-input-field pl-12 pr-10 py-3.5 w-full rounded-2xl bg-cream border-none text-navy font-medium placeholder:text-navy/30 focus:outline-none focus:ring-0 focus-visible:ring-0 transition-all"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-navy/30 hover:text-gold transition-colors"
+                  aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                >
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
               </div>
+              <a href="#" className="block text-xs text-navy-light hover:text-gold mt-1.5 text-right font-medium">
+                Esqueci a senha
+              </a>
             </div>
+
+            <div className="neumo-input rounded-2xl p-2">
+              <span className="text-xs text-navy/40 text-center block mb-2">
+                Informe um e-mail válido para continuar
+              </span>
+            </div>
+
             <button
               type="submit"
               disabled={loading}
-              className="w-full btn-gold py-4 font-semibold flex items-center justify-center gap-2 shadow-lg shadow-gold/20 hover:shadow-gold/30"
+              className="w-full neumo-btn py-4 rounded-2xl font-bold text-navy tracking-tight flex items-center justify-center gap-2 shadow-lg shadow-navy/10 hover:shadow-navy/20 active:shadow-none active:-translate-y-0.5 transition-all disabled:opacity-50 disabled:pointer-events-none"
             >
               {loading ? 'Entrando...' : 'Entrar'}
               {!loading && <ArrowRight className="w-4 h-4" />}
             </button>
+
+            <p className="mt-6 text-center text-xs text-navy/50 font-medium">
+              Não tem conta?{' '}
+              <a href="#" className="text-navy hover:text-gold underline underline-offset-2 font-semibold">
+                Cadastre-se
+              </a>
+            </p>
           </form>
-
-          <div className="flex justify-between items-center pt-4">
-            <Link to="/cadastro" className="text-sm text-navy font-semibold hover:underline">
-              Criar conta
-            </Link>
-            <button
-              onClick={() => {
-                const el = document.getElementById('reset-form')
-                if (el) el.classList.toggle('hidden')
-              }}
-              className="text-sm text-gray-500 hover:text-navy underline"
-            >
-              Esqueceu a senha?
-            </button>
-          </div>
-
-          <form
-            id="reset-form"
-            className="hidden mt-6 space-y-4"
-            onSubmit={handleResetPassword}
-          >
-            <div>
-              <label className="block text-xs font-semibold text-navy/80 mb-2">
-                E-mail para recuperação
-              </label>
-              <input
-                type="email"
-                className="input-field"
-                value={resetEmail}
-                onChange={(e) => setResetEmail(e.target.value)}
-                placeholder="seu@email.com"
-                required
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={resetLoading}
-              className="w-full btn-primary py-3 font-semibold flex items-center justify-center gap-2"
-            >
-              {resetLoading ? 'Enviando...' : 'Enviar link de recuperação'}
-            </button>
-            {resetSuccess && (
-              <div className="p-3 rounded-xl bg-green-50 border border-green-100 text-green-800 text-sm font-medium">
-                <AlertCircle className="w-4 h-4 text-green-500 inline mr-2" />
-                {resetSuccess}
-              </div>
-            )}
-          </form>
-
         </div>
+
+        <p className="mt-8 text-xs text-navy/30 text-center tracking-wide">
+          Confraria ACN — Gestão de Clubes, Eventos e Convidados
+        </p>
       </div>
     </div>
   )
