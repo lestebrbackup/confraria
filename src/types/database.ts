@@ -1,3 +1,18 @@
+export interface AuditoriaCreate {
+  entidade: string
+  entidade_id: string
+  acao: string
+  antes?: any
+  depois?: any
+  usuario_id: string
+}
+
+export interface NotificacaoCreate {
+  usuario_id: string
+  tipo: string
+  titulo: string
+  mensagem: string
+}
 export type Role = 'admin_global' | 'admin' | 'colaborador'
 
 export interface Profile {
