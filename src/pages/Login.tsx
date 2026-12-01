@@ -29,7 +29,7 @@ export function Login() {
     }
 
     if (data.session) {
-      navigate('/')
+      navigate('/dashboard')
     } else {
       setError('Erro ao iniciar sessão.')
       setLoading(false)
