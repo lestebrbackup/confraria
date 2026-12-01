@@ -8,6 +8,8 @@ import { Cadastro } from './pages/Cadastro'
 
 interface AuthContextType {
   profile: Profile | null
+import { ClubeForm } from './pages/ClubeForm'
+import { ClubeForm } from './pages/ClubeForm'
   loading: boolean
   signOut: () => Promise<void>
 }
@@ -91,3 +93,5 @@ export default function App() {
     </AuthProvider>
   )
 }
+            <Route path="/clubes/novo" element={<ClubeForm />} />
+            <Route path="/clubes/:id" element={<ClubeForm />} />
