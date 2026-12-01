@@ -8,6 +8,7 @@ const accountConfigured = Boolean(import.meta.env.VITE_SUPABASE_URL && import.me
 
 function AccountArea() {
   if (!accountConfigured) {
+import { Convidados } from './pages/Convidados'
     return (
       <section className="mx-auto max-w-xl px-6 py-20">
         <h1 className="text-2xl font-bold">Área de associados indisponível</h1>
