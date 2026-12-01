@@ -8,6 +8,7 @@ import { Cadastro } from './pages/Cadastro'
 import { EsqueceuSenha } from './pages/EsqueceuSenha'
 import { Dashboard } from './pages/Dashboard'
 import { Clubes } from './pages/Clubes'
+import { CheckIn } from './pages/CheckIn'
 import { ClubeForm } from './pages/ClubeForm'
 import { Eventos } from './pages/Eventos'
 import { EventoForm } from './pages/EventoForm'
@@ -101,6 +102,7 @@ function AccountArea() {
       <section className="mx-auto max-w-xl px-6 py-20">
         <h1 className="text-2xl font-bold">Área de associados indisponível</h1>
         <p className="my-4">O acesso está temporariamente indisponível.</p>
+            <Route path="/check-in" element={<CheckIn />} />
         <Link className="underline" to="/">Voltar ao início</Link>
       </section>
     )
