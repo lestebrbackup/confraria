@@ -1,5 +1,5 @@
 interface LogoProps {
-  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'
   showText?: boolean
 }
 
@@ -9,16 +9,17 @@ const sizeMap: Record<string, string> = {
   lg: 'h-16 w-16',
   xl: 'h-32 w-32',
   '2xl': 'h-48 w-48',
+  '3xl': 'h-64 w-64',
 }
 
 export function Logo({ size = 'md', showText = true }: LogoProps) {
-  const dim = size === 'sm' ? 32 : size === 'md' ? 48 : size === 'lg' ? 64 : size === 'xl' ? 128 : 192
+  const dim = size === 'sm' ? 32 : size === 'md' ? 48 : size === 'lg' ? 64 : size === 'xl' ? 128 : size === '2xl' ? 192 : 256
   return (
     <div className="flex flex-col items-center gap-4">
       <img
         src="/logo.png"
         alt="Confraria ACN"
-        className={`rounded-2xl shadow-lg shadow-gold/20 border border-gold/30 object-cover ${sizeMap[size]}`}
+        className={`object-cover ${sizeMap[size]}`}
         width={dim}
         height={dim}
         loading="eager"
