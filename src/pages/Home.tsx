@@ -1,4 +1,4 @@
-import { ArrowRight, Bell, CalendarDays, House, MapPin, UserRound, UsersRound } from 'lucide-react'
+import { ArrowRight, Bell, CalendarDays, Home as HomeIcon, MapPin, UserRound, UsersRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import clubs from './landing-clubs.json'
 import './home.css'
@@ -92,12 +92,12 @@ export function Home() {
       <footer className="acn-footer">
         <div className="acn-wrap">
           <span>Confraria ACN · Niterói, RJ</span>
-          <a href="#inicio">Voltar ao início � </a>
+          <a href="#inicio">Voltar ao in&#237;cio &uarr;</a>
         </div>
       </footer>
 
       <nav className="acn-mobile-nav" aria-label="Navegação principal">
-        <a href="#inicio"><House aria-hidden="true" /> Início</a>
+        <a href="#inicio"><HomeIcon aria-hidden="true" /> Início</a>
         <a href="#clubes"><UsersRound aria-hidden="true" /> Clubes</a>
         <a href="#eventos"><CalendarDays aria-hidden="true" /> Eventos</a>
         <Link to="/login"><UserRound aria-hidden="true" /> Entrar</Link>

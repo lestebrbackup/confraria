@@ -1,3 +1,4 @@
+  async function handleLogout() { await supabase.auth.signOut(); navigate('/') }
 import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
