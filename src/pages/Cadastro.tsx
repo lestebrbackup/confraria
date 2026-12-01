@@ -71,13 +71,6 @@ export function Cadastro() {
         setLoading(false)
       }
     } catch (err: any) {
-        setNome('')
-        setEmail('')
-        setPassword('')
-        setConfirmPassword('')
-        setLoading(false)
-      }
-    } catch (err: any) {
       setError(err.message || 'Erro inesperado ao cadastrar.')
       setLoading(false)
     }
