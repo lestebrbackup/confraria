@@ -1,3 +1,28 @@
+export function Home() {
+  return (
+    <div className="min-h-screen bg-cream relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-navy/5 to-navy/10 pointer-events-none"></div>
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8">
+        <header className="max-w-7xl mx-auto pt-12 pb-12">
+          <div className="text-center mb-16">
+            <Logo size="3xl" showText={false} />
+            <div className="mt-8 flex items-center justify-center gap-2">
+              <span className="text-5xl md:text-7xl font-black text-navy tracking-tighter">Confraria</span>
+              <span className="text-5xl md:text-7xl font-black text-navy/60 tracking-tighter">ACN</span>
+            </div>
+          </div>
+          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-12 leading-relaxed">
+            Plataforma de gestão de confrarias, clubes, eventos e convidados. Acesse sua área para gerenciar tudo digitalmente.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/login" className="px-10 py-5 btn-primary text-lg">Acessar sua área</Link>
+            <Link to="/cadastro" className="px-10 py-5 bg-white border-2 border-navy text-navy font-bold text-lg hover:bg-navy hover:text-white transition-colors rounded-2xl shadow-lg">Criar conta</Link>
+          </div>
+        </header>
+      </div>
+    </div>
+  )
+}
 import { useState } from 'react'
 import { ArrowRight, Bell, CalendarDays, MapPin, Menu, UserRound, UsersRound, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
