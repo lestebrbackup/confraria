@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "country",
+    "name": "Country Club de Niterói",
+    "neighborhood": "Pendotiba",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Country%20Club%20de%20Niter%C3%B3i%2C%20Rua%20Chile%2C%20135%2C%20Pendotiba%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "CCN",
+    "logo": null
+  },
+  {
+    "slug": "espanhol",
+    "name": "Club Español de Niterói",
+    "neighborhood": "Itaipu",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Club%20Espa%C3%B1ol%20de%20Niter%C3%B3i%2C%20Pra%C3%A7a%20de%20Espanha%2C%2013%2C%20Itaipu%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "CE",
+    "logo": null
+  },
+  {
+    "slug": "aabb",
+    "name": "AABB Niterói",
+    "neighborhood": "São Francisco",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=AABB%20Niter%C3%B3i%2C%20Rua%20H%C3%A9lio%20da%20Silva%20Carneiro%2C%2078%2C%20S%C3%A3o%20Francisco%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "AABB",
+    "logo": "confraria/clubes/aabb.png"
+  },
+  {
+    "slug": "central",
+    "name": "Clube Central de Icaraí",
+    "neighborhood": "Icaraí",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Clube%20Central%20de%20Icara%C3%AD%2C%20Praia%20de%20Icara%C3%AD%2C%20335%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "CC",
+    "logo": "confraria/clubes/central.png"
+  },
+  {
+    "slug": "humaita",
+    "name": "Humaitá Atlético Clube",
+    "neighborhood": "Barreto",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Humait%C3%A1%20Atl%C3%A9tico%20Clube%2C%20Rua%20Guimar%C3%A3es%20J%C3%BAnior%2C%2020%2C%20Barreto%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "HAC",
+    "logo": "confraria/clubes/humaita.png"
+  },
+  {
+    "slug": "fonseca",
+    "name": "Fonseca Atlético Clube",
+    "neighborhood": "Fonseca",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fonseca%20Atl%C3%A9tico%20Clube%2C%20Alameda%20S%C3%A3o%20Boaventura%2C%201042%2C%20Fonseca%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "FAC",
+    "logo": null
+  },
+  {
+    "slug": "icb",
+    "name": "Iate Clube Brasileiro",
+    "neighborhood": "São Francisco",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Iate%20Clube%20Brasileiro%2C%20Estrada%20Leopoldo%20Fr%C3%B3es%2C%20400%2C%20S%C3%A3o%20Francisco%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "ICB",
+    "logo": "confraria/clubes/icb.png"
+  },
+  {
+    "slug": "naval",
+    "name": "Clube Naval Charitas",
+    "neighborhood": "Jurujuba",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Clube%20Naval%20Charitas%2C%20Av.%20Carlos%20Ermelindo%20Marins%2C%203100%2C%20Jurujuba%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "CNC",
+    "logo": "confraria/clubes/naval.png"
+  },
+  {
+    "slug": "rio-cricket",
+    "name": "Rio Cricket Associação Atlética",
+    "neighborhood": "Ingá",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rio%20Cricket%20Associa%C3%A7%C3%A3o%20Atl%C3%A9tica%2C%20Rua%20Fagundes%20Varela%2C%20637%2C%20Ing%C3%A1%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "RCAA",
+    "logo": "confraria/clubes/rio-cricket.png"
+  },
+  {
+    "slug": "sailing",
+    "name": "Rio Yacht Club – Sailing",
+    "neighborhood": "São Francisco",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rio%20Yacht%20Club%20%E2%80%93%20Sailing%2C%20Estrada%20Leopoldo%20Fr%C3%B3es%2C%20418%2C%20S%C3%A3o%20Francisco%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "RYC",
+    "logo": "confraria/clubes/sailing.png"
+  },
+  {
+    "slug": "gragoata",
+    "name": "Grupo de Regatas Gragoatá",
+    "neighborhood": "Gragoatá",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Grupo%20de%20Regatas%20Gragoat%C3%A1%2C%20Rua%20Coronel%20Tamarindo%2C%2069%2C%20Gragoat%C3%A1%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "GRG",
+    "logo": null
+  },
+  {
+    "slug": "canto-do-rio",
+    "name": "Canto do Rio Foot-Ball Club",
+    "neighborhood": "Centro",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Canto%20do%20Rio%20Foot-Ball%20Club%2C%20Rua%20Visconde%20do%20Rio%20Branco%2C%20701%2C%20Centro%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "CRFC",
+    "logo": null
+  },
+  {
+    "slug": "jurujuba",
+    "name": "Jurujuba Iate Clube",
+    "neighborhood": "Jurujuba",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jurujuba%20Iate%20Clube%2C%20Rua%20Lauro%20Sodr%C3%A9%2C%20s%2Fn%2C%20Jurujuba%2C%20Niter%C3%B3i%20-%20RJ",
+    "initials": "JIC",
+    "logo": "confraria/clubes/jurujuba.png"
+  }
+]
