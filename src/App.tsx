@@ -8,6 +8,7 @@ import { Cadastro } from './pages/Cadastro'
 import { EsqueceuSenha } from './pages/EsqueceuSenha'
 import { Dashboard } from './pages/Dashboard'
 import { Clubes } from './pages/Clubes'
+import { Convites } from './pages/Convites'
 import { ClubeForm } from './pages/ClubeForm'
 import { ClubeForm } from './pages/ClubeForm'
 import { Eventos } from './pages/Eventos'
@@ -95,6 +96,7 @@ import { EsqueceuSenha } from './pages/EsqueceuSenha'
             <Route path="/clubes/novo" element={<ClubeForm />} />
             <Route path="/clubes/:id" element={<ClubeForm />} />
     </Suspense>
+            <Route path="/eventos/:id/convites" element={<Convites eventoId={''} />} />
   )
 }
 
