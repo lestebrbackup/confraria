@@ -9,6 +9,7 @@ import { EsqueceuSenha } from './pages/EsqueceuSenha'
 import { Dashboard } from './pages/Dashboard'
 import { Clubes } from './pages/Clubes'
 import { ClubeForm } from './pages/ClubeForm'
+import { ClubeForm } from './pages/ClubeForm'
 import { Eventos } from './pages/Eventos'
 import { EventoForm } from './pages/EventoForm'
 import { Convidados } from './pages/Convidados'
@@ -91,6 +92,8 @@ import { EsqueceuSenha } from './pages/EsqueceuSenha'
   return (
     <Suspense fallback={<p className="p-6" role="status">Carregando…</p>}>
       <AccountRoutes />
+            <Route path="/clubes/novo" element={<ClubeForm />} />
+            <Route path="/clubes/:id" element={<ClubeForm />} />
     </Suspense>
   )
 }
