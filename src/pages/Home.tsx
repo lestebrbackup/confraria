@@ -1,3 +1,4 @@
+import { ArrowRight, Bell, CalendarDays, Home, MapPin, UserRound, UsersRound } from 'lucide-react'
 import { ArrowRight, Bell, CalendarDays, Home as HomeIcon, MapPin, UserRound, UsersRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import clubs from './landing-clubs.json'
