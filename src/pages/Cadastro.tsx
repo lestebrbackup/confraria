@@ -51,13 +51,26 @@ export function Cadastro() {
       }
 
       if (data.user) {
-        await supabase.from('profiles').insert({
+        const { error: profileError } = await supabase.from('profiles').insert({
           id: data.user.id, email, nome, role: 'colaborador',
         })
+
+        if (profileError) {
+          setError('Conta criada, mas erro ao criar perfil. Entre em contato com o suporte.')
+          setLoading(false)
+          return
+        }
 
         setSuccess(
           'Cadastro realizado! Aguarde a aprovação do administrador.'
         )
+        setNome('')
+        setEmail('')
+        setPassword('')
+        setConfirmPassword('')
+        setLoading(false)
+      }
+    } catch (err: any) {
         setNome('')
         setEmail('')
         setPassword('')
