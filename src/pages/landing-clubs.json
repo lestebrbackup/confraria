@@ -5,7 +5,7 @@
     "neighborhood": "Pendotiba",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Country%20Club%20de%20Niter%C3%B3i%2C%20Rua%20Chile%2C%20135%2C%20Pendotiba%2C%20Niter%C3%B3i%20-%20RJ",
     "initials": "CCN",
-    "logo": null
+    "logo": "confraria/clubes/country.jpg"
   },
   {
     "slug": "espanhol",
@@ -13,7 +13,7 @@
     "neighborhood": "Itaipu",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Club%20Espa%C3%B1ol%20de%20Niter%C3%B3i%2C%20Pra%C3%A7a%20de%20Espanha%2C%2013%2C%20Itaipu%2C%20Niter%C3%B3i%20-%20RJ",
     "initials": "CE",
-    "logo": null
+    "logo": "confraria/clubes/espanhol.jpg"
   },
   {
     "slug": "aabb",
@@ -45,7 +45,7 @@
     "neighborhood": "Fonseca",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fonseca%20Atl%C3%A9tico%20Clube%2C%20Alameda%20S%C3%A3o%20Boaventura%2C%201042%2C%20Fonseca%2C%20Niter%C3%B3i%20-%20RJ",
     "initials": "FAC",
-    "logo": null
+    "logo": "confraria/clubes/fonseca.png"
   },
   {
     "slug": "icb",
@@ -85,7 +85,7 @@
     "neighborhood": "Gragoatá",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Grupo%20de%20Regatas%20Gragoat%C3%A1%2C%20Rua%20Coronel%20Tamarindo%2C%2069%2C%20Gragoat%C3%A1%2C%20Niter%C3%B3i%20-%20RJ",
     "initials": "GRG",
-    "logo": null
+    "logo": "confraria/clubes/gragoata.jpg"
   },
   {
     "slug": "canto-do-rio",
@@ -93,7 +93,7 @@
     "neighborhood": "Centro",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Canto%20do%20Rio%20Foot-Ball%20Club%2C%20Rua%20Visconde%20do%20Rio%20Branco%2C%20701%2C%20Centro%2C%20Niter%C3%B3i%20-%20RJ",
     "initials": "CRFC",
-    "logo": null
+    "logo": "confraria/clubes/canto-do-rio.jpg"
   },
   {
     "slug": "jurujuba",

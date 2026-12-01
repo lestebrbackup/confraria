@@ -59,7 +59,7 @@ export function Home() {
               <div className="acn-club-emblem" aria-hidden="true">
                 <span>{club.initials}</span>
                 {club.logo && (
-                  <img src={club.logo} alt="" width="128" height="96" loading="lazy"
+                  <img src={base + club.logo} alt="" width="128" height="96" loading="lazy"
                     referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true }} />
                 )}
               </div>
