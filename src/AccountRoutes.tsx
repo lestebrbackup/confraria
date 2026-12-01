@@ -1,91 +1,38 @@
-import { useState, useEffect, createContext, ReactNode } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { supabase } from './lib/supabase'
-import { Profile } from './types/database'
 import { Login } from './pages/Login'
 import { Cadastro } from './pages/Cadastro'
+import { EsqueceuSenha } from './pages/EsqueceuSenha'
 import { Dashboard } from './pages/Dashboard'
 import { Clubes } from './pages/Clubes'
 
-interface AuthContextType {
-  profile: Profile | null
-  loading: boolean
-  signOut: () => Promise<void>
-}
-
-const AuthContext = createContext<AuthContextType>({
-  profile: null,
-  loading: true,
-  signOut: async () => {},
-})
-
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [profile, setProfile] = useState<Profile | null>(null)
-  const [loading, setLoading] = useState(true)
+function RequireSession() {
+  const [signedIn, setSignedIn] = useState<boolean | null>(null)
 
   useEffect(() => {
-    let mounted = true
-
-    const init = async () => {
-      const { data: { user } } = await supabase.auth.getUser()
-      if (mounted && user) {
-        const { data } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', user.id)
-          .single()
-        setProfile(data)
-      } else if (mounted) {
-        setProfile(null)
-      }
-      setLoading(false)
-    }
-
-    init()
-
-    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (mounted) {
-        if (session?.user) {
-          supabase
-            .from('profiles')
-            .select('*')
-            .eq('id', session.user.id)
-            .single()
-            .then(({ data }) => setProfile(data))
-        } else {
-          setProfile(null)
-        }
-      }
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSignedIn(Boolean(session))
     })
 
-    return () => {
-      mounted = false
-      authListener.subscription.unsubscribe()
-    }
+    return () => subscription.unsubscribe()
   }, [])
 
-  const signOut = async () => {
-    await supabase.auth.signOut()
-    setProfile(null)
-  }
-
-  return (
-    <AuthContext.Provider value={{ profile, loading, signOut }}>
-      {children}
-    </AuthContext.Provider>
-  )
+  if (signedIn === null) return <p className="p-6" role="status">Verificando sessão…</p>
+  return signedIn ? <Outlet /> : <Navigate to="/login" replace />
 }
 
 export default function AccountRoutes() {
   return (
-    <AuthProvider>
-      <Routes>
-        <Route path="/cadastro" element={<Cadastro />} />
-        <Route path="/login" element={<Login />} />
+    <Routes>
+      <Route path="/cadastro" element={<Cadastro />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/esqueceu-senha" element={<EsqueceuSenha />} />
+      <Route element={<RequireSession />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/clubes" element={<Clubes />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AuthProvider>
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
